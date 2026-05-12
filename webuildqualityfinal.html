@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeBuildQuality - Custom High-Performance PCs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Exo+2:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff0000;
+            --red-dark: #cc0000;
+            --red-deep: #660000;
+            --red-glow: rgba(255, 0, 0, 0.4);
+            --bg: #000000;
+            --bg2: #0d0000;
+            --bg3: #1a0000;
+            --text: #e0e0e0;
+            --text-dim: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--red-deep);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--red), #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: #ff3333; }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ─── HERO ─── */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255,0,0,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, rgba(204,0,0,0.06) 0%, transparent 50%),
+                        linear-gradient(160deg, #000000 0%, #0d0000 40%, #1a0000 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,0,0,0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 820px;
+            padding: 0 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,0,0,0.12);
+            border: 1px solid rgba(255,0,0,0.35);
+            color: #ff6666;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            background: linear-gradient(160deg, #ffffff 30%, #ff3333 70%, #cc0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--red), var(--red-dark));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 30px var(--red-glow);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(255,0,0,0.55);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--text);
+            padding: 1rem 2.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 2px solid rgba(255,0,0,0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--red);
+            color: #ff6666;
+            transform: translateY(-3px);
+        }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            padding: 110px 24px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-full {
+            padding: 100px 0 80px;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+        }
+
+        .section-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .section-title span {
+            background: linear-gradient(45deg, var(--red), #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-list li {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ff6666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, rgba(255,0,0,0.08) 0%, rgba(204,0,0,0.03) 100%);
+            border: 1px solid var(--red-deep);
+            border-radius: 16px;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255,0,0,0.07) 0%, transparent 70%);
+        }
+
+        .about-stat {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-stat-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .about-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ─── PRODUCTS ─── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,0,0,0.03) 100%);
+            border: 1px solid var(--red-deep);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,0,0,0.5);
+            box-shadow: 0 20px 40px rgba(255,0,0,0.18);
+        }
+
+        .card:hover::after { opacity: 1; }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff6666;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .card-price {
+            margin-top: 1.2rem;
+            color: var(--red);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ─── PC BUILDER SECTION ─── */
+        .builder-section {
+            padding: 100px 0 80px;
+            background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+        }
+
+        .builder-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 60% 40%;
+            gap: 24px;
+            height: 680px;
+            align-items: start;
+        }
+
+        /* Components scroll panel */
+        .components-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 8px;
+            scroll-behavior: smooth;
+        }
+
+        .components-panel::-webkit-scrollbar { width: 5px; }
+        .components-panel::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+        .components-panel::-webkit-scrollbar-thumb { background: var(--red); border-radius: 10px; }
+
+        .comp-cat {
+            background: rgba(0,0,0,0.7);
+            border: 1px solid var(--red-deep);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .cat-hdr {
+            background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(204,0,0,0.05));
+            padding: 16px 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff6666;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        .cat-hdr:hover { background: linear-gradient(135deg, rgba(255,0,0,0.25), rgba(204,0,0,0.12)); }
+        .cat-hdr.open { border-bottom: 1px solid var(--red-deep); }
+
+        .cat-arrow {
+            font-size: 0.85rem;
+            transition: transform 0.3s;
+        }
+
+        .cat-hdr.open .cat-arrow { transform: rotate(180deg); }
+
+        .cat-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .cat-body.open { max-height: 460px; }
+
+        .cat-search {
+            padding: 16px 20px;
+            background: rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(255,0,0,0.12);
+        }
+
+        .cat-search input {
+            width: 100%;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,0,0,0.25);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-family: 'Exo 2', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .cat-search input:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 15px rgba(255,0,0,0.3);
+        }
+
+        .cat-search input::placeholder { color: #666; }
+
+        .comp-list {
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 12px 20px 16px;
+        }
+
+        .comp-opt {
+            background: rgba(80,0,0,0.4);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.25s ease;
+        }
+
+        .comp-opt:hover {
+            border-color: var(--red);
+            background: rgba(255,0,0,0.1);
+            transform: translateX(4px);
+        }
+
+        .comp-opt.sel {
+            border-color: var(--red);
+            background: linear-gradient(135deg, rgba(255,0,0,0.2), rgba(204,0,0,0.12));
+            box-shadow: 0 0 20px rgba(255,0,0,0.35);
+        }
+
+        .comp-opt.hidden { display: none; }
+
+        .comp-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .comp-specs {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .comp-price {
+            color: #ff4444;
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Build sidebar */
+        .build-sidebar {
+            height: 100%;
+            background: linear-gradient(145deg, #0d0000 0%, #000000 60%, #1a0000 100%);
+            border: 2px solid var(--red);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: sticky;
+            top: 80px;
+            box-shadow: 0 0 40px rgba(255,0,0,0.2);
+        }
+
+        .build-stats-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-dim);
+        }
+
+        .stat-row:last-child { margin-bottom: 0; }
+
+        .stat-val {
+            color: var(--red);
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.05rem;
+        }
+
+        .psu-rec {
+            background: rgba(255,100,0,0.12);
+            border: 1px solid rgba(255,100,0,0.4);
+            color: #ff8833;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .build-hdr {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(45deg, #fff, var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .build-items-wrap {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 3px;
+        }
+
+        .build-items-wrap::-webkit-scrollbar { width: 4px; }
+        .build-items-wrap::-webkit-scrollbar-thumb { background: var(--red-deep); border-radius: 4px; }
+
+        .build-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.025);
+            border-radius: 8px;
+            border: 1px solid rgba(255,0,0,0.2);
+            gap: 10px;
+            min-height: 52px;
+        }
+
+        .bi-name {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex: 1;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .bi-right {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .bi-price {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ff5555;
+            white-space: nowrap;
+        }
+
+        .rm-btn {
+            background: rgba(255,50,50,0.7);
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            color: white;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .rm-btn:hover {
+            background: rgba(255,0,0,0.9);
+            transform: scale(1.15);
+        }
+
+        .total-display {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ff3333;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255,0,0,0.6);
+        }
+
+        .compat-warn {
+            background: rgba(255,50,50,0.15);
+            border: 1px solid #ff3333;
+            color: #ff9999;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .cool-warn {
+            background: rgba(255,150,0,0.15);
+            border: 1px solid #ff8800;
+            color: #ffcc88;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .build-btns { display: flex; flex-direction: column; gap: 8px; }
+
+        .build-btns button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            font-family: 'Exo 2', sans-serif;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-save {
+            background: linear-gradient(45deg, var(--red), var(--red-dark));
+            color: white;
+            box-shadow: 0 6px 20px rgba(255,0,0,0.35);
+        }
+
+        .btn-export {
+            background: linear-gradient(45deg, #ff6600, #ff4400);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255,102,0,0.3);
+        }
+
+        .btn-clear {
+            background: rgba(255,0,0,0.12);
+            color: #ff6666;
+            border: 1px solid rgba(255,0,0,0.3) !important;
+        }
+
+        .build-btns button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.15);
+        }
+
+        .no-results { text-align: center; color: #555; padding: 30px 20px; font-style: italic; font-size: 0.9rem; }
+
+        /* ─── GALLERY ─── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255,0,0,0.1), rgba(204,0,0,0.04));
+            border-radius: 12px;
+            border: 1px solid var(--red-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #ff6666;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--red);
+            box-shadow: 0 12px 30px rgba(255,0,0,0.2);
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-box {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--red-deep);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .contact-box h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            color: #ff6666;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+            font-size: 1rem;
+            color: var(--text-dim);
+        }
+
+        .ci-icon { font-size: 1.3rem; color: var(--red); width: 36px; }
+
+        .form-group { margin-bottom: 1.2rem; }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--red-deep);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: 'Exo 2', sans-serif;
+            transition: all 0.25s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 15px rgba(255,0,0,0.2);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: #555; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--red-deep);
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* ─── SCROLL TOP ─── */
+        .scroll-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: linear-gradient(45deg, var(--red), var(--red-dark));
+            color: white;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .scroll-top.show { opacity: 1; visibility: visible; }
+
+        /* ─── PULSE ANIMATION ─── */
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,0,0,0.5); }
+            50% { text-shadow: 0 0 40px rgba(255,0,0,0.9); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .builder-layout { grid-template-columns: 1fr; height: auto; }
+            .build-sidebar { position: static; height: auto; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .about-content, .contact-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.2rem; }
+            .about-list { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.4rem; }
+            .section { padding: 90px 16px 60px; }
+        }
+
+        /* Divider line */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), transparent);
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">WeBuildQuality</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#builder">PC Builder</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <span class="hero-badge">Malaysia's Custom PC Specialists</span>
+            <h1>BUILD YOUR<br>DREAM PC</h1>
+            <p>High-performance gaming rigs, workstations, and custom builds.<br>Professional assembly with premium components, delivered with precision.</p>
+            <div class="hero-buttons">
+                <a href="#builder" class="btn-primary">🔧 Use PC Builder</a>
+                <a href="#contact" class="btn-outline">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <span class="section-label">Who We Are</span>
+        <div class="section-divider"></div>
+        <h2 class="section-title">About <span>WeBuildQuality</span></h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>WeBuildQuality specializes in crafting high-performance gaming computers, professional workstations, and reliable upgrades. Our expert team delivers powerful, visually stunning systems tailored to your exact needs.</p>
+                <p>From competitive gaming rigs to content creation beasts, we use only premium components with professional assembly, clean cable management, and modern RGB customization. Gamers, students, creators, and professionals trust us for quality that lasts.</p>
+                <ul class="about-list">
+                    <li>✅ Premium Components</li>
+                    <li>✅ Professional Assembly</li>
+                    <li>✅ Lifetime Support</li>
+                    <li>✅ Custom RGB Designs</li>
+                    <li>✅ Stress Tested</li>
+                    <li>✅ Fast Turnaround</li>
+                </ul>
+            </div>
+            <div class="about-visual">
+                <div class="about-stat">
+                    <div class="about-stat-num">500+</div>
+                    <div class="about-stat-label">Builds Completed</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-num">100%</div>
+                    <div class="about-stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="about-stat">
+                    <div class="about-stat-num">24hr</div>
+                    <div class="about-stat-label">Response Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <div class="section-full">
+        <section id="products" class="section-inner" style="padding-top:80px; padding-bottom:80px;">
+            <span class="section-label">What We Offer</span>
+            <div class="section-divider"></div>
+            <h2 class="section-title">Our <span>Products</span></h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🎮</div>
+                    <h3 class="card-title">Gaming PCs</h3>
+                    <p class="card-desc">Built for maximum FPS. RTX 40-series GPUs, latest CPUs, liquid cooling. Perfect for 4K gaming, streaming, and esports.</p>
+                    <div class="card-price">Starting at RM 4,999</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title">Workstation PCs</h3>
+                    <p class="card-desc">Designed for creators. Threadripper CPUs, 128GB RAM, NVMe RAID. Video editing, 3D rendering, and programming powerhouses.</p>
+                    <div class="card-price">Starting at RM 7,999</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Budget PCs</h3>
+                    <p class="card-desc">Affordable power for students, office work, and light gaming. Smart components with future-proof upgrade paths.</p>
+                    <div class="card-price">Starting at RM 2,199</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <span class="section-label">What We Do</span>
+        <div class="section-divider"></div>
+        <h2 class="section-title">Professional <span>Services</span></h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🔧</div>
+                <h3 class="card-title">Custom PC Builds</h3>
+                <p class="card-desc">Choose every component. We assemble with precision cable management and full stress testing before delivery.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">PC Upgrades</h3>
+                <p class="card-desc">RAM, GPU, SSD, cooling upgrades. Instant performance boost without the cost of a full rebuild.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧹</div>
+                <h3 class="card-title">Maintenance & Cleaning</h3>
+                <p class="card-desc">Dust removal, thermal paste replacement, full system optimization. Extend your PC's lifespan significantly.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔴</div>
+                <h3 class="card-title">Cable Management</h3>
+                <p class="card-desc">Professional wiring setup. Clean, airflow-optimized builds with custom sleeved cables and hidden routing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PC BUILDER ─── -->
+    <div class="builder-section" id="builder">
+        <div class="builder-wrapper">
+            <span class="section-label">Design Your System</span>
+            <div class="section-divider"></div>
+            <h2 class="section-title" style="margin-bottom:0.5rem;">PC <span>Builder</span></h2>
+            <p style="color:var(--text-dim); margin-bottom:2rem; font-size:1rem;">Pick your parts below — we'll build it for you. Use this as your quote reference.</p>
+
+            <div class="builder-layout">
+                <!-- Components panel -->
+                <div class="components-panel" id="comp-panel">
+                    <!-- CPU -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'cpu-drop')">
+                            <span>🖥️ CPU</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="cpu-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search CPUs..." oninput="searchComp(this,'cpu-list')"></div>
+                            <div class="comp-list" id="cpu-list"></div>
+                        </div>
+                    </div>
+                    <!-- Motherboard -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'mb-drop')">
+                            <span>🤿 Motherboard</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="mb-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search Motherboards..." oninput="searchComp(this,'mb-list')"></div>
+                            <div class="comp-list" id="mb-list"></div>
+                        </div>
+                    </div>
+                    <!-- RAM -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'ram-drop')">
+                            <span>💾 RAM</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="ram-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search RAM..." oninput="searchComp(this,'ram-list')"></div>
+                            <div class="comp-list" id="ram-list"></div>
+                        </div>
+                    </div>
+                    <!-- GPU -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'gpu-drop')">
+                            <span>🗜️ GPU</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="gpu-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search GPUs..." oninput="searchComp(this,'gpu-list')"></div>
+                            <div class="comp-list" id="gpu-list"></div>
+                        </div>
+                    </div>
+                    <!-- Storage -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'stor-drop')">
+                            <span>💿 Storage</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="stor-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search Storage..." oninput="searchComp(this,'stor-list')"></div>
+                            <div class="comp-list" id="stor-list"></div>
+                        </div>
+                    </div>
+                    <!-- Case -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'case-drop')">
+                            <span>🌀 Case</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="case-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search Cases..." oninput="searchComp(this,'case-list')"></div>
+                            <div class="comp-list" id="case-list"></div>
+                        </div>
+                    </div>
+                    <!-- Cooling -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'cool-drop')">
+                            <span>❄️ Cooling</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="cool-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search Cooling..." oninput="searchComp(this,'cool-list')"></div>
+                            <div class="comp-list" id="cool-list"></div>
+                        </div>
+                    </div>
+                    <!-- PSU -->
+                    <div class="comp-cat">
+                        <div class="cat-hdr" onclick="toggleCat(this,'psu-drop')">
+                            <span>🔌 PSU</span>
+                            <span class="cat-arrow">▼</span>
+                        </div>
+                        <div class="cat-body" id="psu-drop">
+                            <div class="cat-search"><input type="text" placeholder="Search PSUs..." oninput="searchComp(this,'psu-list')"></div>
+                            <div class="comp-list" id="psu-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Build sidebar -->
+                <div class="build-sidebar">
+                    <div class="build-stats-box">
+                        <div class="stat-row"><span>Parts selected:</span><span class="stat-val" id="b-parts">0</span></div>
+                        <div class="stat-row"><span>Est. wattage:</span><span class="stat-val" id="b-watt">0W</span></div>
+                        <div class="psu-rec" id="b-psu-rec"></div>
+                    </div>
+                    <div class="build-hdr">Current Build</div>
+                    <div class="build-items-wrap" id="b-items"></div>
+                    <div class="compat-warn" id="b-compat"></div>
+                    <div class="cool-warn" id="b-cool"></div>
+                    <div class="total-display" id="b-total">$0</div>
+                    <div class="build-btns">
+                        <button class="btn-export" onclick="exportBuild()">📋 Copy Build List</button>
+                        <button class="btn-save" onclick="saveBuild()">💾 Save Build</button>
+                        <button class="btn-clear" onclick="clearBuild()">🗑️ Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+        <span class="section-label">Our Work</span>
+        <div class="section-divider"></div>
+        <h2 class="section-title">Build <span>Gallery</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">RTX 4090 Liquid Cooled Build</div>
+            <div class="gallery-item">RGB Lian Li O11 Dynamic</div>
+            <div class="gallery-item">Threadripper Workstation</div>
+            <div class="gallery-item">Custom Sleeved Cables</div>
+            <div class="gallery-item">360mm AIO Setup</div>
+            <div class="gallery-item">Budget Gaming Beast</div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="section-full">
+        <section id="contact" class="section-inner" style="padding-top:80px; padding-bottom:80px;">
+            <span class="section-label">Reach Out</span>
+            <div class="section-divider"></div>
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="ci-icon">📧</div>
+                        <div>amirul.faris.zafran1@student.mmu.edu.my</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">📱</div>
+                        <div>+60 010-8494 359</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">📸</div>
+                        <div>Instagram @WeBuildQuality (Coming Soon)</div>
+                    </div>
+                    <div style="margin-top:1.5rem; padding:1rem; background:rgba(255,0,0,0.08); border-radius:8px; border:1px solid var(--red-deep); font-size:0.95rem; color:var(--text-dim);">
+                        <strong style="color:#ff6666;">Ready to build?</strong> Send us your specs or use the PC Builder above and attach your build list!
+                    </div>
+                </div>
+                <div class="contact-box">
+                    <h3>Send Inquiry</h3>
+                    <form id="contact-form">
+                        <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                        <div class="form-group"><input type="email" placeholder="Your Email" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Phone Number"></div>
+                        <div class="form-group"><textarea rows="4" placeholder="Tell us about your build requirements... (Budget, Usage, Preferences)"></textarea></div>
+                        <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2025 WeBuildQuality · Built with passion in Malaysia 🇲🇾</p>
+    </footer>
+
+    <button class="scroll-top" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        /* ─── COMPONENTS DATA ─── */
+        const CATS = {
+            cpu: [
+                {name:"Intel Core i9-14900K", specs:"24C/32T, 3.2-6.0GHz, LGA1700", price:589, socket:"LGA1700", tdp:253},
+                {name:"AMD Ryzen 9 7950X3D", specs:"16C/32T, 4.2-5.7GHz, AM5", price:699, socket:"AM5", tdp:120},
+                {name:"Intel Core i7-14700K", specs:"20C/28T, 3.4-5.6GHz, LGA1700", price:399, socket:"LGA1700", tdp:253},
+                {name:"AMD Ryzen 7 7800X3D", specs:"8C/16T, 4.2-5.0GHz, AM5", price:449, socket:"AM5", tdp:120},
+                {name:"Intel Core i5-14600K", specs:"14C/20T, 3.5-5.3GHz, LGA1700", price:319, socket:"LGA1700", tdp:181},
+                {name:"AMD Ryzen 5 7600X", specs:"6C/12T, 4.7-5.3GHz, AM5", price:249, socket:"AM5", tdp:105},
+                {name:"Intel Core i9-13900KS", specs:"24C/32T, 3.2-6.0GHz, LGA1700", price:699, socket:"LGA1700", tdp:320},
+                {name:"AMD Ryzen 9 7950X", specs:"16C/32T, 4.5-5.7GHz, AM5", price:549, socket:"AM5", tdp:170},
+            ],
+            motherboard: [
+                {name:"ASUS ROG Strix Z790-E", specs:"Z790, LGA1700, ATX, WiFi 6E", price:450, socket:"LGA1700", tdp:25},
+                {name:"MSI MAG X670E Tomahawk", specs:"X670E, AM5, ATX, WiFi 6E", price:420, socket:"AM5", tdp:25},
+                {name:"Gigabyte B650 AORUS Elite", specs:"B650, AM5, ATX, PCIe 5.0", price:250, socket:"AM5", tdp:25},
+                {name:"ASUS Prime Z790-P", specs:"Z790, LGA1700, ATX", price:220, socket:"LGA1700", tdp:25},
+                {name:"MSI B650 Tomahawk", specs:"B650, AM5, ATX", price:200, socket:"AM5", tdp:25},
+            ],
+            ram: [
+                {name:"Corsair Vengeance 32GB DDR5 6000MHz", specs:"2x16GB, CL36, AMD Expo", price:149, tdp:10},
+                {name:"G.Skill Trident Z5 RGB 64GB DDR5 6400MHz", specs:"2x32GB, CL32, Intel XMP", price:299, tdp:10},
+                {name:"Corsair Dominator Platinum 32GB DDR5 5600MHz", specs:"CL36", price:169, tdp:10},
+                {name:"TeamGroup T-Force Delta 32GB DDR5 6000MHz", specs:"CL30", price:129, tdp:10},
+            ],
+            gpu: [
+                {name:"NVIDIA RTX 4090 Founders", specs:"24GB GDDR6X, 450W", price:1599, tdp:450},
+                {name:"NVIDIA RTX 4080 Super", specs:"16GB GDDR6X, 320W", price:999, tdp:320},
+                {name:"AMD RX 7900 XTX", specs:"24GB GDDR6, 355W", price:999, tdp:355},
+                {name:"NVIDIA RTX 4070 Ti Super", specs:"16GB GDDR6X, 285W", price:799, tdp:285},
+                {name:"AMD RX 7800 XT", specs:"16GB GDDR6, 263W", price:499, tdp:263},
+            ],
+            storage: [
+                {name:"Samsung 990 Pro 2TB NVMe", specs:"PCIe 4.0, 7450MB/s", price:199, tdp:10},
+                {name:"WD Black SN850X 4TB NVMe", specs:"PCIe 4.0, 7300MB/s", price:399, tdp:10},
+                {name:"Samsung 990 Pro 1TB NVMe", specs:"PCIe 4.0, 7450MB/s", price:109, tdp:10},
+            ],
+            case: [
+                {name:"Lian Li PC-O11 Dynamic", specs:"E-ATX, Tempered Glass", price:149, tdp:5},
+                {name:"Corsair 5000D Airflow", specs:"ATX, High Airflow", price:174, tdp:5},
+                {name:"Fractal Design Meshify 2", specs:"ATX, Mesh Front", price:159, tdp:5},
+            ],
+            cooling: [
+                {name:"NZXT Kraken Z73 360mm AIO", specs:"360mm Radiator, LCD Display", price:279, tdp:15, tdpSupport:350},
+                {name:"Corsair iCUE H150i Elite", specs:"360mm AIO, RGB", price:259, tdp:15, tdpSupport:320},
+                {name:"Noctua NH-D15", specs:"Dual Tower Air Cooler", price:129, tdp:15, tdpSupport:250},
+                {name:"be quiet! Dark Rock Pro 5", specs:"Premium Air Cooler", price:99, tdp:15, tdpSupport:250},
+            ],
+            psu: [
+                {name:"Corsair RM1000x 1000W 80+ Gold", specs:"Fully Modular, 10yr Warranty", price:169, tdp:0, wattage:1000},
+                {name:"Seasonic Prime TX-1300 1300W Titanium", specs:"ATX 3.0, Fully Modular", price:399, tdp:0, wattage:1300},
+                {name:"EVGA SuperNOVA 850 G7 850W Gold", specs:"Compact, 10yr Warranty", price:129, tdp:0, wattage:850},
+                {name:"Corsair HX1200 Platinum 1200W", specs:"Platinum, Fully Modular", price:249, tdp:0, wattage:1200},
+            ]
+        };
+
+        const CAT_MAP = {
+            cpu:'cpu-list', motherboard:'mb-list', ram:'ram-list', gpu:'gpu-list',
+            storage:'stor-list', case:'case-list', cooling:'cool-list', psu:'psu-list'
+        };
+
+        const ICONS = {cpu:'🖥️',motherboard:'🤿',ram:'💾',gpu:'🗜️',storage:'💿',case:'🌀',cooling:'❄️',psu:'🔌'};
+
+        let build = {};
+
+        /* ─── INIT ─── */
+        function init() {
+            Object.entries(CATS).forEach(([cat, items]) => {
+                const listId = CAT_MAP[cat];
+                const list = document.getElementById(listId);
+                items.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'comp-opt';
+                    el.dataset.cat = cat;
+                    el.dataset.name = item.name;
+                    el.dataset.price = item.price;
+                    el.dataset.tdp = item.tdp ?? 0;
+                    if (item.socket) el.dataset.socket = item.socket;
+                    if (item.tdpSupport) el.dataset.tdpSupport = item.tdpSupport;
+                    el.innerHTML = `
+                        <div>
+                            <div class="comp-name">${item.name}</div>
+                            <div class="comp-specs">${item.specs}</div>
+                        </div>
+                        <div class="comp-price">$${item.price.toLocaleString()}</div>
+                    `;
+                    el.addEventListener('click', () => selectComp(el));
+                    list.appendChild(el);
+                });
+            });
+
+            // Restore saved build
+            try {
+                const saved = localStorage.getItem('wbq_build');
+                if (saved) {
+                    build = JSON.parse(saved);
+                    Object.entries(build).forEach(([cat, item]) => {
+                        const listId = CAT_MAP[cat];
+                        const el = document.querySelector(`#${listId} [data-name="${item.name}"]`);
+                        if (el) el.classList.add('sel');
+                    });
+                    refreshBuild();
+                }
+            } catch(e) {}
+        }
+
+        /* ─── TOGGLE CATEGORY ─── */
+        function toggleCat(hdr, dropId) {
+            hdr.classList.toggle('open');
+            document.getElementById(dropId).classList.toggle('open');
+        }
+
+        /* ─── SEARCH ─── */
+        let searchTimers = {};
+        function searchComp(input, listId) {
+            clearTimeout(searchTimers[listId]);
+            searchTimers[listId] = setTimeout(() => {
+                const q = input.value.toLowerCase();
+                const opts = document.querySelectorAll(`#${listId} .comp-opt`);
+                opts.forEach(o => {
+                    const match = o.dataset.name.toLowerCase().includes(q) ||
+                                  o.querySelector('.comp-specs').textContent.toLowerCase().includes(q);
+                    o.classList.toggle('hidden', !match);
+                });
+                const list = document.getElementById(listId);
+                let nr = list.querySelector('.no-results');
+                const allHidden = Array.from(opts).every(o => o.classList.contains('hidden'));
+                if (q && allHidden && !nr) {
+                    nr = document.createElement('div');
+                    nr.className = 'no-results';
+                    nr.textContent = 'No components found...';
+                    list.appendChild(nr);
+                } else if (!q && nr) nr.remove();
+            }, 180);
+        }
+
+        /* ─── SELECT COMPONENT ─── */
+        function selectComp(el) {
+            const cat = el.dataset.cat;
+            const listId = CAT_MAP[cat];
+            document.querySelectorAll(`#${listId} .comp-opt`).forEach(o => o.classList.remove('sel'));
+            el.classList.add('sel');
+            build[cat] = {
+                name: el.dataset.name,
+                price: parseInt(el.dataset.price),
+                tdp: parseInt(el.dataset.tdp) || 0,
+                socket: el.dataset.socket || null,
+                tdpSupport: parseInt(el.dataset.tdpSupport) || null
+            };
+            refreshBuild();
+        }
+
+        /* ─── REMOVE COMPONENT ─── */
+        function removeComp(cat) {
+            delete build[cat];
+            const listId = CAT_MAP[cat];
+            document.querySelectorAll(`#${listId} .comp-opt`).forEach(o => o.classList.remove('sel'));
+            refreshBuild();
+        }
+
+        /* ─── REFRESH BUILD DISPLAY ─── */
+        function refreshBuild() {
+            const itemsEl = document.getElementById('b-items');
+            const totalEl = document.getElementById('b-total');
+            const partsEl = document.getElementById('b-parts');
+            const wattEl  = document.getElementById('b-watt');
+            const psuRec  = document.getElementById('b-psu-rec');
+            const compatEl= document.getElementById('b-compat');
+            const coolEl  = document.getElementById('b-cool');
+
+            itemsEl.innerHTML = '';
+            let total = 0, watt = 0;
+
+            Object.entries(build).forEach(([cat, item]) => {
+                total += item.price;
+                watt += item.tdp || 0;
+                const d = document.createElement('div');
+                d.className = 'build-item';
+                d.innerHTML = `
+                    <span class="bi-name">${ICONS[cat]} ${item.name}</span>
+                    <div class="bi-right">
+                        <span class="bi-price">$${item.price.toLocaleString()}</span>
+                        <button class="rm-btn" onclick="removeComp('${cat}')" title="Remove">✕</button>
+                    </div>
+                `;
+                itemsEl.appendChild(d);
+            });
+
+            totalEl.textContent = `$${total.toLocaleString()}`;
+            partsEl.textContent = Object.keys(build).length;
+            wattEl.textContent  = `${watt}W`;
+
+            // PSU recommendation
+            if (watt > 0) {
+                let rec = watt < 450 ? '✅ 650W Gold (Safe)' :
+                          watt < 650 ? '✅ 850W Gold (Recommended)' :
+                          watt < 850 ? '⚠️ 1000W Platinum (Strong)' :
+                                       '🔥 1200W+ Titanium (Beast)';
+                psuRec.innerHTML = `💡 <strong>Recommended PSU:</strong> ${rec}<br><small>${watt}W total + 20% headroom</small>`;
+                psuRec.style.display = 'block';
+            } else {
+                psuRec.style.display = 'none';
+            }
+
+            // Compatibility
+            const cpu = build.cpu, mb = build.motherboard, cool = build.cooling;
+            let warns = [];
+            if (cpu && mb && cpu.socket && mb.socket && cpu.socket !== mb.socket)
+                warns.push(`CPU socket <strong>${cpu.socket}</strong> ≠ Motherboard socket <strong>${mb.socket}</strong>`);
+            if (cpu && cpu.tdp > 250 && (!cool || cool.tdpSupport < cpu.tdp))
+                warns.push(`High-TDP CPU (${cpu.tdp}W) needs better cooling!`);
+
+            if (warns.length) {
+                compatEl.innerHTML = `⚠️ <strong>Compatibility Issues:</strong><br>${warns.join('<br>')}`;
+                compatEl.style.display = 'block';
+            } else {
+                compatEl.style.display = 'none';
+            }
+
+            if (cpu && !cool && cpu.tdp > 125) {
+                coolEl.innerHTML = `🌡️ CPU TDP ${cpu.tdp}W — active cooling strongly recommended`;
+                coolEl.style.display = 'block';
+            } else {
+                coolEl.style.display = 'none';
+            }
+        }
+
+        /* ─── ACTIONS ─── */
+        function exportBuild() {
+            if (!Object.keys(build).length) { alert('Add some components first!'); return; }
+            const total = Object.values(build).reduce((s,i) => s+i.price, 0);
+            const watt = document.getElementById('b-watt').textContent;
+            const lines = Object.entries(build).map(([c,i]) => `${ICONS[c]} ${i.name} — $${i.price.toLocaleString()}`).join('\n');
+            const text = `🔧 WeBuildQuality — PC Build\nTotal: $${total.toLocaleString()} | Power: ${watt} | Parts: ${Object.keys(build).length}\n\n${lines}\n\nBuilt: ${new Date().toLocaleString()}`;
+            navigator.clipboard.writeText(text).then(() => alert('✅ Build copied to clipboard!\n\nPaste it in your inquiry email or message.'));
+        }
+
+        function saveBuild() {
+            if (!Object.keys(build).length) { alert('Add some components first!'); return; }
+            localStorage.setItem('wbq_build', JSON.stringify(build));
+            alert('✅ Build saved! It will be here when you return.');
+        }
+
+        function clearBuild() {
+            if (confirm('Clear your entire build?')) {
+                build = {};
+                document.querySelectorAll('.comp-opt').forEach(o => o.classList.remove('sel'));
+                refreshBuild();
+            }
+        }
+
+        /* ─── SCROLL TOP ─── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('scroll-top-btn').classList.toggle('show', window.scrollY > 400);
+        });
+
+        /* ─── SMOOTH NAV ─── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+            });
+        });
+
+        /* ─── CONTACT FORM ─── */
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your inquiry has been sent. We\'ll contact you within 24 hours. 🚀');
+            this.reset();
+        });
+
+        /* ─── INIT ─── */
+        window.addEventListener('load', () => {
+            init();
+            // Auto-open CPU dropdown
+            setTimeout(() => {
+                const firstHdr = document.querySelector('.cat-hdr');
+                if (firstHdr) toggleCat(firstHdr, 'cpu-drop');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
