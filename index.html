@@ -1214,56 +1214,198 @@
         /* ─── COMPONENTS DATA ─── */
         const CATS = {
             cpu: [
+                // Intel 14th Gen
+                {name:"Intel Core i9-14900KS", specs:"24C/32T, 3.2-6.2GHz, LGA1700, 150W base", price:699, socket:"LGA1700", tdp:320},
                 {name:"Intel Core i9-14900K", specs:"24C/32T, 3.2-6.0GHz, LGA1700", price:589, socket:"LGA1700", tdp:253},
-                {name:"AMD Ryzen 9 7950X3D", specs:"16C/32T, 4.2-5.7GHz, AM5", price:699, socket:"AM5", tdp:120},
+                {name:"Intel Core i9-14900F", specs:"24C/32T, 2.0-5.8GHz, LGA1700, No iGPU", price:449, socket:"LGA1700", tdp:253},
                 {name:"Intel Core i7-14700K", specs:"20C/28T, 3.4-5.6GHz, LGA1700", price:399, socket:"LGA1700", tdp:253},
-                {name:"AMD Ryzen 7 7800X3D", specs:"8C/16T, 4.2-5.0GHz, AM5", price:449, socket:"AM5", tdp:120},
+                {name:"Intel Core i7-14700KF", specs:"20C/28T, 3.4-5.6GHz, LGA1700, No iGPU", price:369, socket:"LGA1700", tdp:253},
                 {name:"Intel Core i5-14600K", specs:"14C/20T, 3.5-5.3GHz, LGA1700", price:319, socket:"LGA1700", tdp:181},
-                {name:"AMD Ryzen 5 7600X", specs:"6C/12T, 4.7-5.3GHz, AM5", price:249, socket:"AM5", tdp:105},
-                {name:"Intel Core i9-13900KS", specs:"24C/32T, 3.2-6.0GHz, LGA1700", price:699, socket:"LGA1700", tdp:320},
+                {name:"Intel Core i5-14600KF", specs:"14C/20T, 3.5-5.3GHz, LGA1700, No iGPU", price:289, socket:"LGA1700", tdp:181},
+                {name:"Intel Core i5-14400F", specs:"10C/16T, 2.5-4.7GHz, LGA1700, Budget", price:189, socket:"LGA1700", tdp:148},
+                {name:"Intel Core i3-14100F", specs:"4C/8T, 3.5-4.7GHz, LGA1700, Entry", price:109, socket:"LGA1700", tdp:58},
+                // Intel 13th Gen
+                {name:"Intel Core i9-13900K", specs:"24C/32T, 3.0-5.8GHz, LGA1700", price:549, socket:"LGA1700", tdp:253},
+                {name:"Intel Core i5-13600K", specs:"14C/20T, 3.5-5.1GHz, LGA1700", price:279, socket:"LGA1700", tdp:181},
+                // AMD Ryzen 7000 Series
+                {name:"AMD Ryzen 9 7950X3D", specs:"16C/32T, 4.2-5.7GHz, AM5, 3D V-Cache", price:699, socket:"AM5", tdp:120},
                 {name:"AMD Ryzen 9 7950X", specs:"16C/32T, 4.5-5.7GHz, AM5", price:549, socket:"AM5", tdp:170},
+                {name:"AMD Ryzen 9 7900X3D", specs:"12C/24T, 4.4-5.6GHz, AM5, 3D V-Cache", price:449, socket:"AM5", tdp:120},
+                {name:"AMD Ryzen 9 7900X", specs:"12C/24T, 4.7-5.6GHz, AM5", price:399, socket:"AM5", tdp:170},
+                {name:"AMD Ryzen 7 7800X3D", specs:"8C/16T, 4.2-5.0GHz, AM5, 3D V-Cache", price:449, socket:"AM5", tdp:120},
+                {name:"AMD Ryzen 7 7700X", specs:"8C/16T, 4.5-5.4GHz, AM5", price:299, socket:"AM5", tdp:105},
+                {name:"AMD Ryzen 7 7700", specs:"8C/16T, 3.8-5.3GHz, AM5, 65W", price:269, socket:"AM5", tdp:65},
+                {name:"AMD Ryzen 5 7600X", specs:"6C/12T, 4.7-5.3GHz, AM5", price:249, socket:"AM5", tdp:105},
+                {name:"AMD Ryzen 5 7600", specs:"6C/12T, 3.8-5.1GHz, AM5, 65W", price:199, socket:"AM5", tdp:65},
+                {name:"AMD Ryzen 5 7500F", specs:"6C/12T, 3.7-5.0GHz, AM5, No iGPU", price:169, socket:"AM5", tdp:65},
             ],
             motherboard: [
-                {name:"ASUS ROG Strix Z790-E", specs:"Z790, LGA1700, ATX, WiFi 6E", price:450, socket:"LGA1700", tdp:25},
-                {name:"MSI MAG X670E Tomahawk", specs:"X670E, AM5, ATX, WiFi 6E", price:420, socket:"AM5", tdp:25},
-                {name:"Gigabyte B650 AORUS Elite", specs:"B650, AM5, ATX, PCIe 5.0", price:250, socket:"AM5", tdp:25},
-                {name:"ASUS Prime Z790-P", specs:"Z790, LGA1700, ATX", price:220, socket:"LGA1700", tdp:25},
-                {name:"MSI B650 Tomahawk", specs:"B650, AM5, ATX", price:200, socket:"AM5", tdp:25},
+                // Intel Z790
+                {name:"ASUS ROG Maximus Z790 Hero", specs:"Z790, LGA1700, ATX, WiFi 7, DDR5", price:629, socket:"LGA1700", tdp:25},
+                {name:"ASUS ROG Strix Z790-E Gaming", specs:"Z790, LGA1700, ATX, WiFi 6E, DDR5", price:450, socket:"LGA1700", tdp:25},
+                {name:"MSI MEG Z790 ACE", specs:"Z790, LGA1700, ATX, WiFi 6E, DDR5", price:499, socket:"LGA1700", tdp:25},
+                {name:"Gigabyte Z790 AORUS Master", specs:"Z790, LGA1700, ATX, WiFi 6E, DDR5", price:449, socket:"LGA1700", tdp:25},
+                {name:"ASUS Prime Z790-P WiFi", specs:"Z790, LGA1700, ATX, WiFi 6", price:220, socket:"LGA1700", tdp:25},
+                {name:"MSI PRO Z790-A WiFi", specs:"Z790, LGA1700, ATX, WiFi 6E, Budget", price:199, socket:"LGA1700", tdp:25},
+                // Intel B760
+                {name:"ASUS TUF Gaming B760-Plus WiFi", specs:"B760, LGA1700, ATX, WiFi 6", price:169, socket:"LGA1700", tdp:20},
+                {name:"MSI MAG B760 Tomahawk WiFi", specs:"B760, LGA1700, ATX, WiFi 6E", price:179, socket:"LGA1700", tdp:20},
+                {name:"Gigabyte B760M DS3H", specs:"B760, LGA1700, mATX, Budget", price:109, socket:"LGA1700", tdp:20},
+                // AMD X670E / X670
+                {name:"ASUS ROG Crosshair X670E Hero", specs:"X670E, AM5, ATX, WiFi 6E, PCIe 5.0", price:599, socket:"AM5", tdp:25},
+                {name:"MSI MEG X670E ACE", specs:"X670E, AM5, ATX, WiFi 6E, Flagship", price:549, socket:"AM5", tdp:25},
+                {name:"Gigabyte X670E AORUS Master", specs:"X670E, AM5, ATX, WiFi 6E", price:449, socket:"AM5", tdp:25},
+                {name:"MSI MAG X670E Tomahawk WiFi", specs:"X670E, AM5, ATX, WiFi 6E", price:420, socket:"AM5", tdp:25},
+                {name:"ASUS TUF Gaming X670E-Plus WiFi", specs:"X670E, AM5, ATX, WiFi 6E", price:299, socket:"AM5", tdp:25},
+                // AMD B650
+                {name:"Gigabyte B650 AORUS Elite AX", specs:"B650, AM5, ATX, WiFi 6E, PCIe 5.0", price:250, socket:"AM5", tdp:20},
+                {name:"MSI MAG B650 Tomahawk WiFi", specs:"B650, AM5, ATX, WiFi 6E", price:229, socket:"AM5", tdp:20},
+                {name:"ASUS Prime B650-Plus", specs:"B650, AM5, ATX, Affordable", price:179, socket:"AM5", tdp:20},
+                {name:"MSI B650M Mortar WiFi", specs:"B650, AM5, mATX, WiFi 6E", price:189, socket:"AM5", tdp:20},
             ],
             ram: [
-                {name:"Corsair Vengeance 32GB DDR5 6000MHz", specs:"2x16GB, CL36, AMD Expo", price:149, tdp:10},
-                {name:"G.Skill Trident Z5 RGB 64GB DDR5 6400MHz", specs:"2x32GB, CL32, Intel XMP", price:299, tdp:10},
-                {name:"Corsair Dominator Platinum 32GB DDR5 5600MHz", specs:"CL36", price:169, tdp:10},
-                {name:"TeamGroup T-Force Delta 32GB DDR5 6000MHz", specs:"CL30", price:129, tdp:10},
+                // DDR5 High-End
+                {name:"G.Skill Trident Z5 RGB 64GB DDR5 6400MHz", specs:"2x32GB, CL32, Intel XMP 3.0", price:299, tdp:10},
+                {name:"G.Skill Trident Z5 RGB 32GB DDR5 6400MHz", specs:"2x16GB, CL32, Intel XMP 3.0", price:179, tdp:10},
+                {name:"Corsair Dominator Platinum RGB 64GB DDR5 6200MHz", specs:"2x32GB, CL36, XMP/Expo", price:329, tdp:10},
+                {name:"Corsair Dominator Platinum RGB 32GB DDR5 6000MHz", specs:"2x16GB, CL36, XMP/Expo", price:189, tdp:10},
+                // DDR5 Mid-Range
+                {name:"Corsair Vengeance 32GB DDR5 6000MHz", specs:"2x16GB, CL36, AMD Expo & XMP", price:149, tdp:10},
+                {name:"Corsair Vengeance 64GB DDR5 6000MHz", specs:"2x32GB, CL36, AMD Expo & XMP", price:259, tdp:10},
+                {name:"TeamGroup T-Force Delta RGB 32GB DDR5 6000MHz", specs:"2x16GB, CL30, XMP/Expo", price:129, tdp:10},
+                {name:"Kingston Fury Beast 32GB DDR5 5600MHz", specs:"2x16GB, CL36, XMP 3.0", price:119, tdp:10},
+                {name:"Kingston Fury Beast 16GB DDR5 5200MHz", specs:"2x8GB, CL40, Budget DDR5", price:79, tdp:10},
+                // DDR5 Budget
+                {name:"Crucial 32GB DDR5 4800MHz", specs:"2x16GB, CL40, JEDEC, Value", price:89, tdp:10},
+                // DDR4 Options
+                {name:"G.Skill Trident Z RGB 32GB DDR4 3600MHz", specs:"2x16GB, CL16, XMP 2.0", price:99, tdp:8},
+                {name:"Corsair Vengeance LPX 32GB DDR4 3200MHz", specs:"2x16GB, CL16, XMP 2.0", price:79, tdp:8},
+                {name:"Corsair Vengeance RGB Pro 64GB DDR4 3600MHz", specs:"2x32GB, CL18, XMP 2.0", price:159, tdp:8},
+                {name:"Kingston Fury Beast 16GB DDR4 3200MHz", specs:"2x8GB, CL16, Budget", price:49, tdp:8},
+                {name:"TeamGroup T-Force Vulcan 32GB DDR4 3200MHz", specs:"2x16GB, CL16, Budget", price:69, tdp:8},
             ],
             gpu: [
-                {name:"NVIDIA RTX 4090 Founders", specs:"24GB GDDR6X, 450W", price:1599, tdp:450},
-                {name:"NVIDIA RTX 4080 Super", specs:"16GB GDDR6X, 320W", price:999, tdp:320},
-                {name:"AMD RX 7900 XTX", specs:"24GB GDDR6, 355W", price:999, tdp:355},
-                {name:"NVIDIA RTX 4070 Ti Super", specs:"16GB GDDR6X, 285W", price:799, tdp:285},
-                {name:"AMD RX 7800 XT", specs:"16GB GDDR6, 263W", price:499, tdp:263},
+                // NVIDIA RTX 40 Series
+                {name:"NVIDIA RTX 4090 24GB Founders Edition", specs:"24GB GDDR6X, 16384 CUDA, 450W", price:1599, tdp:450},
+                {name:"ASUS ROG Strix RTX 4090 OC 24GB", specs:"24GB GDDR6X, 2640MHz Boost, 450W", price:1749, tdp:480},
+                {name:"NVIDIA RTX 4080 Super 16GB", specs:"16GB GDDR6X, 10240 CUDA, 320W", price:999, tdp:320},
+                {name:"ASUS TUF Gaming RTX 4080 Super OC", specs:"16GB GDDR6X, 2610MHz Boost, 320W", price:1049, tdp:340},
+                {name:"NVIDIA RTX 4080 16GB Founders Edition", specs:"16GB GDDR6X, 9728 CUDA, 320W", price:1199, tdp:320},
+                {name:"NVIDIA RTX 4070 Ti Super 16GB", specs:"16GB GDDR6X, 8448 CUDA, 285W", price:799, tdp:285},
+                {name:"NVIDIA RTX 4070 Super 12GB", specs:"12GB GDDR6X, 7168 CUDA, 220W", price:599, tdp:220},
+                {name:"NVIDIA RTX 4070 12GB", specs:"12GB GDDR6X, 5888 CUDA, 200W", price:499, tdp:200},
+                {name:"NVIDIA RTX 4060 Ti 16GB", specs:"16GB GDDR6, 4352 CUDA, 165W", price:449, tdp:165},
+                {name:"NVIDIA RTX 4060 Ti 8GB", specs:"8GB GDDR6, 4352 CUDA, 160W", price:399, tdp:160},
+                {name:"NVIDIA RTX 4060 8GB", specs:"8GB GDDR6, 3072 CUDA, 115W", price:299, tdp:115},
+                // AMD RX 7000 Series
+                {name:"AMD Radeon RX 7900 XTX 24GB", specs:"24GB GDDR6, 6144 Stream, 355W", price:999, tdp:355},
+                {name:"AMD Radeon RX 7900 XT 20GB", specs:"20GB GDDR6, 5376 Stream, 300W", price:799, tdp:300},
+                {name:"AMD Radeon RX 7800 XT 16GB", specs:"16GB GDDR6, 3840 Stream, 263W", price:499, tdp:263},
+                {name:"AMD Radeon RX 7700 XT 12GB", specs:"12GB GDDR6, 3456 Stream, 245W", price:449, tdp:245},
+                {name:"AMD Radeon RX 7600 8GB", specs:"8GB GDDR6, 2048 Stream, 165W, Budget", price:269, tdp:165},
             ],
             storage: [
-                {name:"Samsung 990 Pro 2TB NVMe", specs:"PCIe 4.0, 7450MB/s", price:199, tdp:10},
-                {name:"WD Black SN850X 4TB NVMe", specs:"PCIe 4.0, 7300MB/s", price:399, tdp:10},
-                {name:"Samsung 990 Pro 1TB NVMe", specs:"PCIe 4.0, 7450MB/s", price:109, tdp:10},
+                // PCIe 5.0 NVMe
+                {name:"Crucial T705 2TB NVMe PCIe 5.0", specs:"PCIe 5.0, 14,500MB/s Read", price:299, tdp:10},
+                {name:"Crucial T705 1TB NVMe PCIe 5.0", specs:"PCIe 5.0, 14,100MB/s Read", price:179, tdp:10},
+                {name:"Seagate FireCuda 530 2TB PCIe 5.0", specs:"PCIe 5.0, 12,000MB/s Read", price:269, tdp:10},
+                // PCIe 4.0 NVMe — High End
+                {name:"Samsung 990 Pro 4TB NVMe", specs:"PCIe 4.0, 7,450MB/s, DRAM Cache", price:399, tdp:10},
+                {name:"Samsung 990 Pro 2TB NVMe", specs:"PCIe 4.0, 7,450MB/s, DRAM Cache", price:199, tdp:10},
+                {name:"Samsung 990 Pro 1TB NVMe", specs:"PCIe 4.0, 7,450MB/s, DRAM Cache", price:109, tdp:10},
+                {name:"WD Black SN850X 4TB NVMe", specs:"PCIe 4.0, 7,300MB/s, Gaming Mode", price:399, tdp:10},
+                {name:"WD Black SN850X 2TB NVMe", specs:"PCIe 4.0, 7,300MB/s, Gaming Mode", price:219, tdp:10},
+                {name:"WD Black SN850X 1TB NVMe", specs:"PCIe 4.0, 7,300MB/s, Gaming Mode", price:119, tdp:10},
+                {name:"Seagate FireCuda 530 4TB NVMe", specs:"PCIe 4.0, 7,300MB/s, DRAM Cache", price:359, tdp:10},
+                {name:"Seagate FireCuda 530 2TB NVMe", specs:"PCIe 4.0, 7,300MB/s", price:199, tdp:10},
+                // PCIe 4.0 NVMe — Mid / Budget
+                {name:"Samsung 980 Pro 2TB NVMe", specs:"PCIe 4.0, 7,000MB/s", price:149, tdp:10},
+                {name:"Kingston Fury Renegade 2TB NVMe", specs:"PCIe 4.0, 7,300MB/s", price:179, tdp:10},
+                {name:"Crucial P5 Plus 2TB NVMe", specs:"PCIe 4.0, 6,600MB/s, Value", price:129, tdp:10},
+                {name:"Crucial P5 Plus 1TB NVMe", specs:"PCIe 4.0, 6,600MB/s, Value", price:79, tdp:10},
+                // SATA SSD
+                {name:"Samsung 870 EVO 4TB SATA SSD", specs:"SATA III, 560MB/s, 2.5-inch", price:299, tdp:5},
+                {name:"Samsung 870 EVO 2TB SATA SSD", specs:"SATA III, 560MB/s, 2.5-inch", price:159, tdp:5},
+                {name:"Samsung 870 EVO 1TB SATA SSD", specs:"SATA III, 560MB/s, 2.5-inch", price:89, tdp:5},
+                {name:"Crucial MX500 2TB SATA SSD", specs:"SATA III, 560MB/s, Budget", price:109, tdp:5},
+                // HDD
+                {name:"Seagate BarraCuda 4TB HDD", specs:"SATA III, 5400RPM, 256MB Cache", price:79, tdp:8},
+                {name:"WD Blue 4TB HDD", specs:"SATA III, 5400RPM, Reliable", price:79, tdp:8},
             ],
             case: [
-                {name:"Lian Li PC-O11 Dynamic", specs:"E-ATX, Tempered Glass", price:149, tdp:5},
-                {name:"Corsair 5000D Airflow", specs:"ATX, High Airflow", price:174, tdp:5},
-                {name:"Fractal Design Meshify 2", specs:"ATX, Mesh Front", price:159, tdp:5},
+                // Full Tower
+                {name:"Lian Li O11D EVO XL", specs:"Full Tower, E-ATX, Dual Chamber, TG", price:219, tdp:5},
+                {name:"Corsair 7000D Airflow", specs:"Full Tower, E-ATX, High Airflow", price:279, tdp:5},
+                {name:"Phanteks Enthoo Pro 2", specs:"Full Tower, E-ATX, 14x Fans Max", price:189, tdp:5},
+                // Mid Tower
+                {name:"Lian Li PC-O11 Dynamic EVO", specs:"Mid Tower, ATX, Dual Chamber, TG", price:169, tdp:5},
+                {name:"Lian Li PC-O11 Dynamic", specs:"Mid Tower, E-ATX, Tempered Glass", price:149, tdp:5},
+                {name:"Corsair 5000D Airflow", specs:"Mid Tower, ATX, High Airflow, TG", price:174, tdp:5},
+                {name:"Corsair 4000D Airflow", specs:"Mid Tower, ATX, Compact Airflow", price:104, tdp:5},
+                {name:"Fractal Design Meshify 2", specs:"Mid Tower, ATX, Mesh Front Panel", price:159, tdp:5},
+                {name:"Fractal Design Define 7", specs:"Mid Tower, E-ATX, Silent, Noise Dampening", price:179, tdp:5},
+                {name:"NZXT H7 Flow", specs:"Mid Tower, ATX, Mesh Panels, White/Black", price:129, tdp:5},
+                {name:"NZXT H7 Elite", specs:"Mid Tower, ATX, LCD Display, RGB", price:199, tdp:5},
+                {name:"Phanteks Eclipse G500A", specs:"Mid Tower, E-ATX, D-RGB, High Airflow", price:139, tdp:5},
+                {name:"be quiet! Silent Base 802", specs:"Mid Tower, E-ATX, Modular Silence", price:169, tdp:5},
+                {name:"Cooler Master HAF 700", specs:"Mid Tower, E-ATX, Mesh, 200mm Fans", price:299, tdp:5},
+                // mATX / Small
+                {name:"Fractal Design Pop Mini Air", specs:"mATX, Compact, Mesh Front", price:89, tdp:5},
+                {name:"NZXT H5 Flow", specs:"Mid Tower, ATX, Budget Airflow", price:99, tdp:5},
             ],
             cooling: [
-                {name:"NZXT Kraken Z73 360mm AIO", specs:"360mm Radiator, LCD Display", price:279, tdp:15, tdpSupport:350},
-                {name:"Corsair iCUE H150i Elite", specs:"360mm AIO, RGB", price:259, tdp:15, tdpSupport:320},
-                {name:"Noctua NH-D15", specs:"Dual Tower Air Cooler", price:129, tdp:15, tdpSupport:250},
-                {name:"be quiet! Dark Rock Pro 5", specs:"Premium Air Cooler", price:99, tdp:15, tdpSupport:250},
+                // 360mm AIO
+                {name:"NZXT Kraken Elite 360 RGB", specs:"360mm AIO, LCD Display, 3x120mm", price:299, tdp:15, tdpSupport:400},
+                {name:"NZXT Kraken Z73 360mm", specs:"360mm AIO, LCD Display, RGB", price:279, tdp:15, tdpSupport:350},
+                {name:"Corsair iCUE H170i Elite LCD", specs:"420mm AIO, LCD Display, RGB", price:319, tdp:15, tdpSupport:420},
+                {name:"Corsair iCUE H150i Elite Capellix", specs:"360mm AIO, RGB, Commander Core", price:259, tdp:15, tdpSupport:350},
+                {name:"ASUS ROG Ryujin III 360", specs:"360mm AIO, 3.5\" LCD, OLED Display", price:329, tdp:15, tdpSupport:400},
+                {name:"Lian Li Galahad II Trinity 360", specs:"360mm AIO, 3x120mm ARGB, Infinity Mirror", price:219, tdp:15, tdpSupport:350},
+                {name:"Arctic Liquid Freezer III 360", specs:"360mm AIO, High-Performance, Quiet", price:149, tdp:15, tdpSupport:380},
+                {name:"DeepCool LT720 360mm AIO", specs:"360mm AIO, 3x120mm, ARGB", price:139, tdp:15, tdpSupport:350},
+                // 240mm AIO
+                {name:"Corsair iCUE H115i Elite Capellix", specs:"280mm AIO, 2x140mm, RGB", price:199, tdp:15, tdpSupport:280},
+                {name:"NZXT Kraken X53 240mm", specs:"240mm AIO, 2x120mm, Infinity Mirror", price:149, tdp:15, tdpSupport:250},
+                {name:"Arctic Liquid Freezer III 240", specs:"240mm AIO, High-Performance, Budget", price:109, tdp:15, tdpSupport:280},
+                {name:"DeepCool LT520 240mm AIO", specs:"240mm AIO, 2x120mm, ARGB, Budget", price:99, tdp:15, tdpSupport:250},
+                // Premium Air Coolers
+                {name:"Noctua NH-D15 chromax.black", specs:"Dual Tower, 2x 140mm, 250W TDP", price:129, tdp:15, tdpSupport:250},
+                {name:"Noctua NH-D15", specs:"Dual Tower, 2x 140mm, 250W TDP, Beige", price:109, tdp:15, tdpSupport:250},
+                {name:"be quiet! Dark Rock Pro 5", specs:"Dual Tower, 250W TDP, Silent Wings", price:99, tdp:15, tdpSupport:250},
+                {name:"be quiet! Dark Rock 4", specs:"Single Tower, 200W TDP, Silent Wings", price:74, tdp:15, tdpSupport:200},
+                {name:"Thermalright Peerless Assassin 120 SE", specs:"Dual Tower, 240W TDP, Budget King", price:45, tdp:15, tdpSupport:240},
+                {name:"DeepCool AK620", specs:"Dual Tower, 260W TDP, Budget Air", price:49, tdp:15, tdpSupport:260},
+                {name:"Cooler Master Hyper 212 Black Edition", specs:"Single Tower, 150W TDP, Entry Level", price:39, tdp:15, tdpSupport:150},
             ],
             psu: [
-                {name:"Corsair RM1000x 1000W 80+ Gold", specs:"Fully Modular, 10yr Warranty", price:169, tdp:0, wattage:1000},
-                {name:"Seasonic Prime TX-1300 1300W Titanium", specs:"ATX 3.0, Fully Modular", price:399, tdp:0, wattage:1300},
-                {name:"EVGA SuperNOVA 850 G7 850W Gold", specs:"Compact, 10yr Warranty", price:129, tdp:0, wattage:850},
-                {name:"Corsair HX1200 Platinum 1200W", specs:"Platinum, Fully Modular", price:249, tdp:0, wattage:1200},
+                // 1600W / 1500W
+                {name:"Seasonic PRIME TX-1600 1600W Titanium", specs:"80+ Titanium, Fully Modular, ATX 3.0", price:499, tdp:0, wattage:1600},
+                // 1300W
+                {name:"Seasonic Prime TX-1300 1300W Titanium", specs:"80+ Titanium, Fully Modular, ATX 3.0", price:399, tdp:0, wattage:1300},
+                {name:"Corsair AX1300 1300W Titanium", specs:"80+ Titanium, Fully Modular, ATX 3.0", price:379, tdp:0, wattage:1300},
+                // 1200W
+                {name:"Corsair HX1200 1200W Platinum", specs:"80+ Platinum, Fully Modular, 10yr Warranty", price:249, tdp:0, wattage:1200},
+                {name:"Seasonic Focus GX-1200 1200W Gold", specs:"80+ Gold, Fully Modular, 10yr Warranty", price:219, tdp:0, wattage:1200},
+                {name:"be quiet! Dark Power 13 1000W Titanium", specs:"80+ Titanium, ATX 3.0, PCIe 5.0", price:299, tdp:0, wattage:1000},
+                // 1000W
+                {name:"Corsair RM1000x 1000W Gold", specs:"80+ Gold, Fully Modular, 10yr Warranty", price:169, tdp:0, wattage:1000},
+                {name:"EVGA SuperNOVA 1000 P6 1000W Platinum", specs:"80+ Platinum, Fully Modular, Compact", price:189, tdp:0, wattage:1000},
+                {name:"Seasonic Focus GX-1000 1000W Gold", specs:"80+ Gold, Fully Modular, 10yr Warranty", price:179, tdp:0, wattage:1000},
+                // 850W
+                {name:"Corsair RM850x 850W Gold", specs:"80+ Gold, Fully Modular, Zero RPM Fan", price:149, tdp:0, wattage:850},
+                {name:"EVGA SuperNOVA 850 G7 850W Gold", specs:"80+ Gold, Fully Modular, Compact", price:129, tdp:0, wattage:850},
+                {name:"Seasonic Focus GX-850 850W Gold", specs:"80+ Gold, Fully Modular, Hybrid Fan", price:149, tdp:0, wattage:850},
+                {name:"be quiet! Straight Power 12 850W Platinum", specs:"80+ Platinum, Modular, Silent", price:169, tdp:0, wattage:850},
+                // 750W
+                {name:"Corsair RM750x 750W Gold", specs:"80+ Gold, Fully Modular, Budget-Friendly", price:129, tdp:0, wattage:750},
+                {name:"Seasonic Focus GX-750 750W Gold", specs:"80+ Gold, Fully Modular, 10yr Warranty", price:129, tdp:0, wattage:750},
+                // 650W
+                {name:"Corsair CV650 650W Bronze", specs:"80+ Bronze, Non-Modular, Entry Level", price:69, tdp:0, wattage:650},
+                {name:"Seasonic Focus GX-650 650W Gold", specs:"80+ Gold, Fully Modular, Compact", price:109, tdp:0, wattage:650},
+                {name:"EVGA 650 BQ 650W Bronze", specs:"80+ Bronze, Semi-Modular, Budget", price:59, tdp:0, wattage:650},
+                // 550W / 450W
+                {name:"Corsair CV550 550W Bronze", specs:"80+ Bronze, Non-Modular, Budget PC", price:59, tdp:0, wattage:550},
+                {name:"Seasonic S12III 500W Bronze", specs:"80+ Bronze, Non-Modular, Entry", price:49, tdp:0, wattage:500},
             ]
         };
 
